@@ -116,14 +116,22 @@
           <span class="status released">${PROJECTS.length} extra</span>
         </div>
         <h3>Extra Artifacts</h3>
-        <p>Projects I built this quarter beyond the five assigned artifacts.</p>
-        ${PROJECTS.map((p) => `
-        <div class="extra-item">
-          <h4>${esc(p.title)}</h4>
-          <p>${esc(p.summary)}</p>
-          ${tags(p.tags)}
-          ${links(p)}
-        </div>`).join("")}
+        <p>Projects I built this quarter beyond the five assigned artifacts. Pick one below.</p>
+        <div class="weeks" data-weeks>
+          <div class="wk-heading mono">Extras</div>
+          <div class="wk-btns">${PROJECTS.map((p, n) => `
+            <button type="button" class="wk-btn" data-wk="${n}" aria-expanded="false" title="${esc(p.title)}">
+              <span class="wk-num">Extra ${n + 1}</span>
+            </button>`).join("")}</div>
+          ${PROJECTS.map((p, n) => `
+          <div class="wk-panel" data-wk-panel="${n}" hidden>
+            <div class="wk-head mono"><span>Extra ${n + 1}</span></div>
+            <div class="wk-title">${esc(p.title)}</div>
+            <div class="wk-line">${esc(p.summary)}</div>
+            ${tags(p.tags)}
+            ${links(p)}
+          </div>`).join("")}
+        </div>
       </article>`;
   }
 
