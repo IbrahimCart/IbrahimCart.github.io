@@ -111,6 +111,18 @@ const COURSES = [
 ];
 
 const PROJECTS = [
-  // Personal projects show up in an "Other Projects" section once you add one:
-  // { title: "My App", summary: "What it does.", tags: ["React"], repo: "", demo: "" }
+  {
+    title: "Python Quest",
+    summary: "A game-like Python course that runs in the browser and is built for phones. It has 10 units and 33 short lessons, from variables to classes, with tap-to-code exercises (fill in blanks with word chips, put code lines in order) so you do not have to type on a phone. Real Python runs in the page with Pyodide, so any example can be run and your code is checked instantly. There are hearts, a daily XP goal, levels, streaks and badges, and it works offline after the first load. I built it over Nov 23 and 24. Reflection: the first version made the code challenges too easy, so I changed them into problem-style tasks with hidden edge-case tests and hints that cost XP. Then I added a walkthrough that appears after a wrong answer and is followed by a similar problem, and topic practice where every problem is built with fresh random values and checked against a reference solution, so answers cannot be memorized.",
+    tags: ["JavaScript", "Pyodide", "PWA", "Education"],
+    repo: "https://github.com/IbrahimCart/python-quest",
+    demo: "https://ibrahimcart.github.io/python-quest/"
+  },
+  {
+    title: "ThreePeat Media Player",
+    summary: "A sideloaded Roku app that puts YouTube and Twitch in one place, signed in to my own accounts, with a small Python helper on my computer that does the heavy lifting for YouTube playback. I wanted my subscriptions, recommendations and Twitch follows on the living-room TV without juggling apps. It has a sidebar, History, Liked and Playlists pages, Twitch chat beside live streams, and it preloads a YouTube video while its tile is highlighted. I built it from Oct 30 to Nov 13 across 26 commits and renamed it from Duo Player. Reflection: some ideas did not survive. I added live previews on Twitch tiles and reverted them the same day, and I dropped a YouTube Lite mode when I renamed the app. A real bug came from a small case, where the Liked page crashed on videos whose length was a whole number of minutes. Another fix was the focus outline being cut off on the top row and left column.",
+    tags: ["BrightScript", "Roku SceneGraph", "Python"],
+    repo: "https://github.com/IbrahimCart/ThreePeat-Media-Player",
+    demo: ""
+  }
 ];
