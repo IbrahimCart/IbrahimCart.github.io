@@ -107,6 +107,26 @@
       </article>`;
   }
 
+  // The card for the Extra Artifacts island: lists every project in PROJECTS.
+  function extraCard() {
+    return `
+      <article class="card">
+        <div class="card-top">
+          <span class="label mono">Extra Artifacts</span>
+          <span class="status released">${PROJECTS.length} extra</span>
+        </div>
+        <h3>Extra Artifacts</h3>
+        <p>Projects I built this quarter beyond the five assigned artifacts.</p>
+        ${PROJECTS.map((p) => `
+        <div class="extra-item">
+          <h4>${esc(p.title)}</h4>
+          <p>${esc(p.summary)}</p>
+          ${tags(p.tags)}
+          ${links(p)}
+        </div>`).join("")}
+      </article>`;
+  }
+
   // The visitor's traveler: a pixel sprite drawn from this grid (facing right).
   // H hair, S skin, E eyes, B shirt, P backpack, L legs, K shoes.
   const SPRITE = (() => {
@@ -160,6 +180,10 @@
   // Course sections. The featured course is the map at the top of the page;
   // its section here is the quest log. Any other courses stay as card grids.
   const featuredArts = featured.artifacts || [];
+  // Extra artifacts (the PROJECTS in projects.js) get one more island on the map. It is not
+  // counted in the "x / 5 released" numbers, which only count the five course artifacts.
+  const extraStop = PROJECTS.length ? { title: "Extra Artifacts", status: "released", biome: "volcano", extra: true } : null;
+  const mapArts = extraStop ? featuredArts.concat([extraStop]) : featuredArts;
   $("hud").innerHTML = progress(featuredArts) +
     '<p class="map-hint" id="map-hint"></p>';
   $("courses").innerHTML = COURSES.map((c, ci) => {
@@ -218,7 +242,7 @@
         <p class="side-where" id="side-where"></p>
         <button type="button" class="side-close" id="side-close" aria-label="Close card">&times;</button>
       </div>
-      <div class="side-body"><div class="about-card">${aboutHTML()}</div>${featured.artifacts.map((a, i) => `<div class="loc-card" hidden>${artifactCard(a, i)}</div>`).join("")}</div>
+      <div class="side-body"><div class="about-card">${aboutHTML()}</div>${mapArts.map((a, i) => `<div class="loc-card" hidden>${a.extra ? extraCard() : artifactCard(a, i)}</div>`).join("")}</div>
       <div class="side-foot">
         <button type="button" class="btn small" id="side-prev">&#9664; Previous stop</button>
         <button type="button" class="btn small" id="side-next">Next stop &#9654;</button>
@@ -349,7 +373,7 @@
   // Quest map: each artifact is a stop on a trail, and the traveler walks
   // along the trail to the point nearest the visitor's cursor (or tap).
   const world = document.querySelector(".world");
-  if (featuredArts.length) initMap(world, featuredArts);
+  if (featuredArts.length) initMap(world, mapArts);
 
   function initMap(world, arts) {
     const map = world.querySelector(".map"), inner = map.querySelector(".world-inner"), svg = map.querySelector("svg");

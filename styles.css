@@ -735,3 +735,8 @@ a.dstar:focus-visible .dlabel { outline: 3px solid #fff; outline-offset: 2px; }
 .wk-line { font-size: 14px; color: var(--muted); }
 .wk-line b { color: var(--text); font-weight: 600; }
 @media (max-width: 420px) { .wk-btns { grid-template-columns: repeat(3, 1fr); } }
+
+/* Extra Artifacts card: one block per extra project */
+.extra-item { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line, rgba(128,128,128,.35)); }
+.extra-item h4 { margin: 0 0 6px; font-size: 17px; font-family: "Pixelify Sans", Inter, system-ui, sans-serif; font-weight: 600; }
+.extra-item p { margin: 0 0 8px; }
