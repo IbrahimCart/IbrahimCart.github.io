@@ -37,7 +37,8 @@
     const l = [
       p.repo && `<a class="btn small primary" href="${esc(p.repo)}" target="_blank" rel="noopener">View repository</a>`,
       p.demo && `<a class="btn small" href="${esc(p.demo)}" target="_blank" rel="noopener">Live demo</a>`,
-      p.download && `<a class="btn small" href="${esc(p.download)}" rel="noopener">Download for Windows</a>`
+      p.download && `<a class="btn small" href="${esc(p.download)}" rel="noopener">Download for Windows</a>`,
+      p.video && `<a class="btn small" href="${esc(p.video)}" target="_blank" rel="noopener">Demo video</a>`
     ].filter(Boolean).join("");
     return l ? `<div class="card-links">${l}</div>` : "";
   };
